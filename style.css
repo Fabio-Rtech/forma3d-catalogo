@@ -1,0 +1,102 @@
+/* =====================================================================
+   Forma3D – estilos do catálogo
+   (as cores do site ficam nas variáveis do :root, no começo deste arquivo)
+   ===================================================================== */
+
+/* ========== CORES (mude aqui para trocar o visual do site todo) ========== */
+:root{
+  --fundo:#FAF9FF;      /* fundo da página */
+  --lilas:#EEE9FD;      /* lilás suave */
+  --lilas-forte:#6D4FE8;/* cor de destaque (botões, seleção) */
+  --menta:#D6F5E8;      /* menta suave */
+  --menta-forte:#17785A;/* texto "Disponível" */
+  --tinta:#272340;      /* texto principal */
+  --suave:#6B6785;      /* texto secundário */
+  --borda:#DDD7F3;
+  --falta:#A8405F;      /* "Em falta" */
+  --falta-fundo:#FBE4EB;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.5}
+
+/* ========== CABEÇALHO ========== */
+header{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+header h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;letter-spacing:-.02em}
+header p{color:var(--suave);max-width:46ch}
+
+/* ========== GRADE DE PRODUTOS ========== */
+/* auto-fill: 1 coluna no celular, 2 no tablet, 3 no computador, sem media query */
+main{max-width:1100px;margin:0 auto;padding:20px;display:grid;
+     grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:20px;overflow:hidden;
+      display:flex;flex-direction:column}
+
+/* ========== CARROSSEL ========== */
+.carrossel{position:relative;background:var(--lilas)}
+.faixa{display:flex;overflow-x:auto;
+       scroll-snap-type:x mandatory;     /* a foto "encaixa" ao soltar o dedo */
+       scroll-behavior:smooth;           /* transição suave */
+       -webkit-overflow-scrolling:touch;
+       scrollbar-width:none}
+.faixa::-webkit-scrollbar{display:none}
+.faixa img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center;user-select:none}
+
+/* Setas: ficam ESCONDIDAS por padrão (celular/tablet = deslizar com o dedo) */
+.seta{display:none;position:absolute;top:50%;transform:translateY(-50%);
+      width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--tinta);
+      font-size:1.5rem;line-height:1;cursor:pointer;place-items:center;
+      box-shadow:0 2px 10px rgba(39,35,64,.18)}
+.seta:hover{background:var(--lilas-forte);color:#fff}
+.seta.esq{left:10px} .seta.dir{right:10px}
+/* Só aparecem em dispositivos com mouse (computador) */
+@media (hover:hover) and (pointer:fine){ .seta{display:grid} }
+
+.pontos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.pontos span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);transition:all .25s}
+.pontos span.ativo{background:var(--lilas-forte);width:20px;border-radius:4px}
+
+.selo{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+.selo.ok{background:var(--menta);color:var(--menta-forte)}
+.selo.falta{background:var(--falta-fundo);color:var(--falta)}
+
+/* ========== INFORMAÇÕES DO PRODUTO ========== */
+.info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.info h2{font-size:1.2rem;font-weight:600}
+.preco{font-size:1.35rem;font-weight:700;color:var(--lilas-forte)}
+.grupo-titulo{font-size:.9rem;color:var(--suave);margin-bottom:6px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Botões de cor e de tamanho (mínimo 44px = fácil de tocar no celular) */
+.opcao{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:2px solid var(--borda);
+       background:#fff;color:var(--tinta);font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;
+       transition:border-color .2s,background .2s}
+.opcao .bolinha{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.opcao[aria-pressed="true"]{border-color:var(--lilas-forte);background:var(--lilas)}
+.opcao.esgotada{color:#9A96AD;text-decoration:line-through}   /* variação sem estoque */
+.opcao:focus-visible,.seta:focus-visible,.botao:focus-visible,.faixa:focus-visible{outline:3px solid var(--lilas-forte);outline-offset:2px}
+
+.botao{margin-top:auto;display:block;text-align:center;text-decoration:none;padding:14px;border-radius:14px;
+       background:var(--lilas-forte);color:#fff;font-weight:600;transition:background .2s}
+.botao:hover{background:#5538C9}
+.botao[aria-disabled="true"]{background:#D9D6E6;color:#8C88A3;pointer-events:none}
+
+
+/* ========== FUNDO DE PARTÍCULAS ========== */
+/* O canvas fica fixo na tela, atrás do conteúdo, e não bloqueia cliques */
+#fundo-particulas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main{position:relative;z-index:1}   /* conteúdo sempre acima do fundo */
+
+/* Botão para pausar/retomar o fundo (canto superior direito, sempre visível) */
+.botao-pausar{position:fixed;top:12px;right:12px;z-index:10;width:44px;height:44px;border-radius:50%;
+              border:1px solid var(--borda);background:#fff;color:var(--lilas-forte);cursor:pointer;
+              display:grid;place-items:center;box-shadow:0 2px 10px rgba(39,35,64,.12);
+              transition:background .2s}
+.botao-pausar:hover{background:var(--lilas)}
+.botao-pausar:focus-visible{outline:3px solid var(--lilas-forte);outline-offset:2px}
+.botao-pausar[hidden]{display:none}
+/* Mostra o ícone de "pausa" enquanto anima e o de "play" quando está pausado */
+.botao-pausar .i-play{display:none}
+.botao-pausar[aria-pressed="true"] .i-pausa{display:none}
+.botao-pausar[aria-pressed="true"] .i-play{display:block}
+
+@media (prefers-reduced-motion:reduce){ .faixa{scroll-behavior:auto} *{transition:none!important} }
